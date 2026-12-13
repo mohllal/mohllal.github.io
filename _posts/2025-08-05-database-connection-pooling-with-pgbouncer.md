@@ -97,7 +97,7 @@ Let's say you configure each app instance with a pool of 10-25 connections:
 - 1 app instance = 10-25 database connections.
 - 5 app instances = 50-125 database connections.
 - 10 app instances = 100-250 database connections.
-- 20 app instances = 200-500 database connections 💥.
+- 20 app instances = 200-500 database connections.
 
 Your database drowns in connections again, just from a different angle.
 

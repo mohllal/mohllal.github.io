@@ -28,7 +28,7 @@ Here's why this matters: imagine you're building a distributed key-value store. 
 - The leader might apply this change
 - But if the leader crashes before telling the followers...
 - A new leader gets elected who has never heard of Alice
-- Alice's data is gone forever! ❌
+- Alice's data is gone forever!
 
 With log replication, the leader won't apply the change until a majority of nodes have safely written it to their logs. This way, even if the servers crash, Alice's data survives.
 
@@ -553,7 +553,7 @@ node3: follower (term: 3, log index: 6)
 
 Waiting for leader election...
 
-✓ Leader elected: node1
+[OK] Leader elected: node1
 
 === Demonstrating Cluster Behavior ===
 
@@ -563,7 +563,7 @@ Waiting for leader election...
 
 2. Log Replication:
    Adding log entry through leader (node1)...
-   ✓ Log entry added: LogEntry(term=3, index=7, cmd=SET demo_key demo_value)
+   [OK] Log entry added: LogEntry(term=3, index=7, cmd=SET demo_key demo_value)
 
    Checking replication status:
    node1: log length = 7, commit index = 7
@@ -655,11 +655,11 @@ Congratulations! You've now implemented the core of a distributed consensus syst
 
 Your Raft cluster can:
 
-- ✅ Elect leaders reliably
-- ✅ Replicate data consistently  
-- ✅ Handle network partitions
-- ✅ Recover from crashes
-- ✅ Maintain strong consistency
+- Elect leaders reliably
+- Replicate data consistently
+- Handle network partitions
+- Recover from crashes
+- Maintain strong consistency
 
 There is still a lot to explore if you want to build a production-ready Raft implementation:
 

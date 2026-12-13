@@ -1,5 +1,9 @@
 <header class="header-post" role="banner">
     <div class="content">
+        {% if page.category %}
+        {% assign series_slug = page.category | slugify %}
+        <a href="{{ site.baseurl }}/series/{{ series_slug }}/" class="series-badge">{{ page.category }}</a>
+        {% endif %}
         {% if page.date %}
         <time itemprop="datePublished" datetime="{{ page.date }}" class="date">{{ page.date | date_to_string }}</time>
         {% endif %}

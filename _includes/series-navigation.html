@@ -1,0 +1,44 @@
+{% if page.category %}
+  {% assign raw_series = site.categories[page.category] %}
+  {% assign series_posts = raw_series | reverse %}
+  {% assign series_size = series_posts | size %}
+  {% assign found_prev = false %}
+  {% assign found_next = false %}
+  {% assign series_prev = false %}
+  {% assign series_next = false %}
+  {% for sp in series_posts %}
+    {% if sp.url == page.url %}
+      {% if forloop.index0 > 0 %}
+        {% assign prev_index = forloop.index0 | minus: 1 %}
+        {% assign series_prev = series_posts[prev_index] %}
+      {% endif %}
+      {% if forloop.index < series_size %}
+        {% assign next_index = forloop.index %}
+        {% assign series_next = series_posts[next_index] %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+  {% if series_prev or series_next %}
+  <nav class="series-navigation">
+    <div class="series-navigation-inner">
+      <div class="series-nav-prev">
+        {% if series_prev %}
+        <a href="{{ site.baseurl }}{{ series_prev.url }}" class="series-nav-link">
+          <span class="series-nav-label">← Previous in series</span>
+          <span class="series-nav-title">{{ series_prev.title }}</span>
+        </a>
+        {% endif %}
+      </div>
+      <div class="series-nav-next">
+        {% if series_next %}
+        <a href="{{ site.baseurl }}{{ series_next.url }}" class="series-nav-link">
+          <span class="series-nav-label">Next in series →</span>
+          <span class="series-nav-title">{{ series_next.title }}</span>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+  {% endif %}
+{% endif %}

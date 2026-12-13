@@ -7,7 +7,7 @@ This is my personal blog built using Jekyll and the [Will Jekyll Template](https
 ## Requirements
 
 - Node.js v11.9.0
-- Ruby 3.2.2
+- Ruby 3.4.2
 
 The `preview-resizer` Gulp task that resized blogs' preview images to 1200 x 630 pixels to ensure that the image displays well. This task requires `imagemagick` and `GraphicsMagick` to be installed on your system. You can install it using the following command:
 

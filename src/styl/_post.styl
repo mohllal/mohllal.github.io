@@ -112,6 +112,81 @@ table
         border rem(2px) solid #ccc
         padding rem(5px)
 
+.series-badge
+    display inline-block
+    font-size rem(13px)
+    font-family 'Open Sans', sans-serif
+    font-weight 300
+    color #fff
+    background main
+    border-radius rem(3px)
+    padding rem(3px) rem(10px)
+    margin-bottom rem(12px)
+    text-decoration none
+    letter-spacing 0.03rem
+    text-transform uppercase
+    &:hover
+        background hover
+
+.series-description
+    center(rem(800px))
+    padding 0 rem(20px)
+    margin rem(24px) auto rem(30px)
+    font-family 'Open Sans', sans-serif
+    font-weight 300
+    font-size rem(16px)
+    color lightBlack
+    +below(cut)
+        font-size rem(14px)
+
+.series-navigation
+    center(rem(800px))
+    padding 0 rem(20px)
+    margin rem(40px) auto rem(10px)
+    border-top 1px solid lightGray
+
+.series-navigation-inner
+    display flex
+    justify-content space-between
+    gap rem(20px)
+    padding-top rem(20px)
+
+.series-nav-prev
+    flex 1
+    text-align left
+
+.series-nav-next
+    flex 1
+    text-align right
+
+.series-nav-link
+    display flex
+    flex-direction column
+    gap rem(4px)
+    text-decoration none
+    border-bottom none
+    color main
+    &:hover
+        color hover
+        border-bottom none
+        .series-nav-title
+            text-decoration underline
+
+.series-nav-label
+    font-size rem(12px)
+    font-family 'Open Sans', sans-serif
+    font-weight 300
+    color lightBlack
+    text-transform uppercase
+    letter-spacing 0.05rem
+
+.series-nav-title
+    font-size rem(16px)
+    font-family 'Open Sans', sans-serif
+    font-weight 800
+    color main
+    line-height 1.4
+
 .tag-title
     mainFont(300)
     font-size rem(36px)

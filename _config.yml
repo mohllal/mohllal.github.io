@@ -73,6 +73,12 @@ google_analytics:
   enabled: true
   measurement_id: G-NF01TD4QR3
 
+# Collections
+collections:
+  series:
+    output: true
+    permalink: /series/:name/
+
 # Plugins
 # List of plugins to use
 plugins:

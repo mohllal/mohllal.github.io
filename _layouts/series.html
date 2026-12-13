@@ -1,0 +1,34 @@
+---
+layout: compress
+---
+
+<!DOCTYPE html>
+<html lang="pt-br">
+{% include head.html %}
+
+<body>
+    {% include svg-icons.html %}
+    {% include header-post.html %}
+    <section class="post" itemscope itemtype="http://schema.org/WebPage">
+
+        <article id="scroll" class="post-content">
+            {% assign series_posts = site.categories[page.category] | reverse %}
+            <ul class="post-list series-post-list">
+                {% for post in series_posts %}
+                <li>
+                    <a href="{{ site.baseurl }}{{ post.url }}">
+                        {{ post.title }}
+                        <span class="entry-date">
+                            <time datetime="{{ post.date | date_to_xmlschema }}" itemprop="datePublished">{{ post.date | date: "%B %d, %Y" }}</time>
+                        </span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </article>
+
+        {% include footer.html %}
+    </section>
+</body>
+
+</html>
